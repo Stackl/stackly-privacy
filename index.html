@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stackly – Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #e8ff47;
+      --accent2: #7b61ff;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      padding: 0 0 80px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo-dot {
+      width: 10px; height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .lang-toggle {
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      padding: 8px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0a0a0f;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 40px 40px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(123,97,255,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Content */
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 40px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      position: relative;
+      transition: border-color 0.2s;
+    }
+    .section:hover { border-color: #2e2e42; }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .section h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+    .section p, .section li {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #b0b0c4;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .section ul li {
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .section ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(232,255,71,0.1);
+      border: 1px solid rgba(232,255,71,0.25);
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .contact-box {
+      background: linear-gradient(135deg, rgba(123,97,255,0.1), rgba(232,255,71,0.05));
+      border: 1px solid rgba(123,97,255,0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+    .contact-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+    .contact-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+    }
+    .contact-box a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Language content */
+    [data-lang] { display: none; }
+    [data-lang].visible { display: block; }
+
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      .hero { padding: 40px 20px 30px; }
+      .content { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Stackly
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div data-lang="en" class="visible">
+    <div class="hero-label">Legal · Privacy</div>
+    <h1>Privacy <span>Policy</span></h1>
+    <div class="hero-meta">
+      <span>App: Stackly</span>
+      <span>Effective: May 11, 2026</span>
+      <span>Last updated: May 11, 2026</span>
+    </div>
+  </div>
+  <div data-lang="fr">
+    <div class="hero-label">Légal · Confidentialité</div>
+    <h1>Politique de <span>Confidentialité</span></h1>
+    <div class="hero-meta">
+      <span>App : Stackly</span>
+      <span>En vigueur : 11 mai 2026</span>
+      <span>Dernière mise à jour : 11 mai 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-num">01</div>
+    <div data-lang="en" class="visible">
+      <h2>Introduction</h2>
+      <p>Stackly ("we", "our", or "the app") is a Bluetooth remote control application for Sony cameras. This Privacy Policy explains how we handle information when you use our app. We are committed to protecting your privacy and being fully transparent about our practices.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Introduction</h2>
+      <p>Stackly (« nous », « notre » ou « l'application ») est une application de contrôle à distance Bluetooth pour appareils photo Sony. Cette politique explique comment nous traitons les informations lors de l'utilisation de l'app. Nous nous engageons à protéger votre vie privée et à être entièrement transparents.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-num">02</div>
+    <div data-lang="en" class="visible">
+      <div class="badge">✓ No personal data collected</div>
+      <h2>Information We Do NOT Collect</h2>
+      <p>Stackly does not collect, store, or transmit any personal information. Specifically, we do not collect:</p>
+      <ul>
+        <li>Names, email addresses, or account information</li>
+        <li>Location data or GPS coordinates</li>
+        <li>Photos, videos, or any media from your device or camera</li>
+        <li>Usage analytics or behavioral data</li>
+        <li>Device identifiers or advertising IDs</li>
+        <li>Any data sent to external servers or third parties</li>
+      </ul>
+    </div>
+    <div data-lang="fr">
+      <div class="badge">✓ Aucune donnée personnelle collectée</div>
+      <h2>Informations que nous ne collectons PAS</h2>
+      <p>Stackly ne collecte, ne stocke ni ne transmet aucune information personnelle. Plus précisément, nous ne collectons pas :</p>
+      <ul>
+        <li>Noms, adresses e-mail ou informations de compte</li>
+        <li>Données de localisation ou coordonnées GPS</li>
+        <li>Photos, vidéos ou tout média de votre appareil ou caméra</li>
+        <li>Analyses d'utilisation ou données comportementales</li>
+        <li>Identifiants d'appareil ou identifiants publicitaires</li>
+        <li>Aucune donnée envoyée à des serveurs externes ou à des tiers</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-num">03</div>
+    <div data-lang="en" class="visible">
+      <h2>Bluetooth Permission</h2>
+      <p>Stackly requires Bluetooth access solely to communicate with your Sony camera. This connection is:</p>
+      <ul>
+        <li>Local only — no data leaves your device</li>
+        <li>Used exclusively to send camera control commands (focus, shutter, settings)</li>
+        <li>Never used to scan, identify, or track other Bluetooth devices</li>
+        <li>Active only while the app is open and connected to your camera</li>
+      </ul>
+    </div>
+    <div data-lang="fr">
+      <h2>Permission Bluetooth</h2>
+      <p>Stackly nécessite l'accès Bluetooth uniquement pour communiquer avec votre appareil photo Sony. Cette connexion est :</p>
+      <ul>
+        <li>Locale uniquement — aucune donnée ne quitte votre appareil</li>
+        <li>Utilisée exclusivement pour envoyer des commandes de contrôle (mise au point, déclencheur, réglages)</li>
+        <li>Jamais utilisée pour scanner, identifier ou suivre d'autres appareils Bluetooth</li>
+        <li>Active uniquement lorsque l'app est ouverte et connectée à votre caméra</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-num">04</div>
+    <div data-lang="en" class="visible">
+      <h2>App Features & Data</h2>
+      <p>All features — Focus Bracketing, Time-Lapse, Bulb Mode, and the Bracketing Calculator — operate entirely on your device. No settings, calculations, or session data are transmitted externally or stored beyond your local device preferences.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Fonctionnalités & Données</h2>
+      <p>Toutes les fonctionnalités — Focus Bracketing, Time-Lapse, Mode Bulb et la Calculatrice de Bracketing — fonctionnent entièrement sur votre appareil. Aucun réglage, calcul ou donnée de session n'est transmis à l'extérieur ou stocké au-delà des préférences locales de votre appareil.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-num">05</div>
+    <div data-lang="en" class="visible">
+      <h2>Third-Party Services</h2>
+      <p>Stackly does not integrate any third-party SDKs for analytics, advertising, or tracking (such as Firebase Analytics, AdMob, Facebook SDK, etc.). The app functions fully offline and independently.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Services Tiers</h2>
+      <p>Stackly n'intègre aucun SDK tiers pour l'analyse, la publicité ou le suivi (tel que Firebase Analytics, AdMob, Facebook SDK, etc.). L'application fonctionne entièrement hors ligne et de manière indépendante.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-num">06</div>
+    <div data-lang="en" class="visible">
+      <h2>Children's Privacy</h2>
+      <p>Stackly is not directed at children under the age of 13. We do not knowingly collect any information from children. Since we collect no personal data from any user, no special measures regarding children's data are necessary beyond this commitment.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Confidentialité des Enfants</h2>
+      <p>Stackly ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons sciemment aucune information auprès des enfants. Étant donné que nous ne collectons aucune donnée personnelle de quelque utilisateur que ce soit, aucune mesure spéciale concernant les données des enfants n'est nécessaire.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-num">07</div>
+    <div data-lang="en" class="visible">
+      <h2>Changes to This Policy</h2>
+      <p>If we update this Privacy Policy, we will revise the "Last updated" date at the top of this page. We encourage you to review this page periodically. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+    </div>
+    <div data-lang="fr">
+      <h2>Modifications de cette Politique</h2>
+      <p>Si nous mettons à jour cette politique, nous réviserons la date de « Dernière mise à jour » en haut de cette page. Nous vous encourageons à consulter cette page régulièrement. L'utilisation continue de l'app après les modifications constitue une acceptation de la politique mise à jour.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-box">
+    <div data-lang="en" class="visible">
+      <p>Questions about this Privacy Policy? Contact us at</p>
+      <a href="mailto:stackly.support@gmail.com">stackly.support@gmail.com</a>
+    </div>
+    <div data-lang="fr">
+      <p>Des questions sur cette politique de confidentialité ? Contactez-nous à</p>
+      <a href="mailto:stackly.support@gmail.com">stackly.support@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Stackly · All rights reserved
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('visible', el.dataset.lang === lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+</script>
+
+</body>
+</html>
